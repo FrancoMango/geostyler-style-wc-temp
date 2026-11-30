@@ -56,7 +56,7 @@ function toError(error: unknown, fallbackMessage: string): Error {
   return error instanceof Error ? error : new Error(fallbackMessage);
 }
 
-interface GeostylerStyleAdapterProps {
+interface StyleAdapterProps {
   // Adapter props
   container?: HTMLElement;
   debounceMs?: number;
@@ -72,7 +72,7 @@ interface GeostylerStyleAdapterProps {
   disableMultiEdit?: StyleComponentProps['disableMultiEdit'];
 }
 
-export const GeostylerStyleAdapter: React.FC<GeostylerStyleAdapterProps> = ({
+export const StyleAdapter: React.FC<StyleAdapterProps> = ({
   container,
   data,
   locale,
@@ -241,7 +241,7 @@ export const GeostylerStyleAdapter: React.FC<GeostylerStyleAdapterProps> = ({
   );
 };
 
-export const GeostylerWebComponent = r2wc(GeostylerStyleAdapter, {
+export const StyleWebComponent = r2wc(StyleAdapter, {
   props: {
     geostylerStyle: 'json',
     data: 'json',
