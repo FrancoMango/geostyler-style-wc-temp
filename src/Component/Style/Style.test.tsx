@@ -2,7 +2,7 @@ import React, { act, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { GeostylerStyleAdapter } from './GeostylerWebComponent';
+import { StyleAdapter } from './Style';
 import {
   GS_PARSE_ERROR,
   GS_PARSING,
@@ -55,7 +55,7 @@ vi.mock('geostyler-geojson-parser', () => {
   };
 });
 
-describe('GeostylerStyleAdapter', () => {
+describe('StyleAdapter', () => {
   let mountNode: HTMLDivElement;
   let root: ReturnType<typeof createRoot>;
 
@@ -86,7 +86,7 @@ describe('GeostylerStyleAdapter', () => {
 
     await act(async () => {
       root.render(
-        React.createElement(GeostylerStyleAdapter, {
+        React.createElement(StyleAdapter, {
           container,
           data: null,
           geostylerStyle: { invalid: true }
@@ -109,7 +109,7 @@ describe('GeostylerStyleAdapter', () => {
 
     await act(async () => {
       root.render(
-        React.createElement(GeostylerStyleAdapter, {
+        React.createElement(StyleAdapter, {
           container,
           data: null,
           locale: 'xx_YY' as never,
@@ -137,7 +137,7 @@ describe('GeostylerStyleAdapter', () => {
 
     await act(async () => {
       root.render(
-        React.createElement(GeostylerStyleAdapter, {
+        React.createElement(StyleAdapter, {
           container,
           data,
           geostylerStyle: { name: 'base-style', rules: [] }
@@ -158,7 +158,7 @@ describe('GeostylerStyleAdapter', () => {
 
     await act(async () => {
       root.render(
-        React.createElement(GeostylerStyleAdapter, {
+        React.createElement(StyleAdapter, {
           container,
           data: null,
           debounceMs: 50,
@@ -182,7 +182,7 @@ describe('GeostylerStyleAdapter', () => {
 
     await act(async () => {
       root.render(
-        React.createElement(GeostylerStyleAdapter, {
+        React.createElement(StyleAdapter, {
           container,
           data: null,
           geostylerStyle: { name: 'base-style', rules: [] }
@@ -202,7 +202,7 @@ describe('GeostylerStyleAdapter', () => {
 
     await act(async () => {
       root.render(
-        React.createElement(GeostylerStyleAdapter, {
+        React.createElement(StyleAdapter, {
           container,
           data: null,
           debounceMs: 50,
@@ -237,7 +237,7 @@ describe('GeostylerStyleAdapter', () => {
 
     await act(async () => {
       root.render(
-        React.createElement(GeostylerStyleAdapter, {
+        React.createElement(StyleAdapter, {
           container,
           data,
           geostylerStyle: { name: 'base-style', rules: [] }
@@ -269,7 +269,7 @@ describe('GeostylerStyleAdapter', () => {
 
     await act(async () => {
       root.render(
-        React.createElement(GeostylerStyleAdapter, {
+        React.createElement(StyleAdapter, {
           container,
           data,
           geostylerStyle: { name: 'base-style', rules: [] }

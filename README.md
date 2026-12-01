@@ -165,14 +165,14 @@ Your App (any framework)
 <geostyler-style-wc>   ← Custom Element (Web Component)
         │
         ▼
-GeostylerStyleAdapter  ← React wrapper component (internal)
+StyleAdapter  ← React wrapper component (internal)
         │
         ▼
 <Style>                ← GeoStyler React component
 ```
 
 1. `geostyler-web-component.ts` registers `<geostyler-style-wc>` via `customElements.define`.
-2. `GeostylerWebComponent.tsx` uses `@r2wc/react-to-web-component` to mount the React `<Style>` component inside a custom element.
+2. `StyleWebComponent.tsx` uses `@r2wc/react-to-web-component` to mount the React `<Style>` component inside a custom element.
 3. GeoJSON data is parsed with `geostyler-geojson-parser` and provided to GeoStyler via `GeoStylerContext`.
 4. Style changes bubble up as a `gs-style-change` DOM event.
 

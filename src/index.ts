@@ -1,1 +1,1 @@
-export { GeostylerWebComponent } from './GeostylerWebComponent.js';
+export { StyleWebComponent } from './Component/Style/Style.js'

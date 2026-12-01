@@ -1,16 +1,16 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { registerGeostylerWebComponent } from './geostyler-web-component';
+import { registerStyleWebComponent } from './geostyler-web-component';
 
-vi.mock('./GeostylerWebComponent.js', () => {
+vi.mock('./StyleWebComponent.js', () => {
   return {
-    GeostylerWebComponent: class MockGeostylerWebComponent extends HTMLElement {}
+    StyleWebComponent: class MockGeostylerWebComponent extends HTMLElement { }
   };
 });
 
-describe('registerGeostylerWebComponent', () => {
+describe('registerStyleWebComponent', () => {
   it('returns false when no registry is available', () => {
-    expect(registerGeostylerWebComponent(undefined)).toBe(false);
+    expect(registerStyleWebComponent(undefined)).toBe(false);
   });
 
   it('defines the element and returns true when tag is missing', () => {
@@ -22,7 +22,7 @@ describe('registerGeostylerWebComponent', () => {
       define
     } as unknown as CustomElementRegistry;
 
-    const registered = registerGeostylerWebComponent(registry);
+    const registered = registerStyleWebComponent(registry);
 
     expect(registered).toBe(true);
     expect(get).toHaveBeenCalledWith('geostyler-style-wc');
@@ -44,7 +44,7 @@ describe('registerGeostylerWebComponent', () => {
       define
     } as unknown as CustomElementRegistry;
 
-    const registered = registerGeostylerWebComponent(registry);
+    const registered = registerStyleWebComponent(registry);
 
     expect(registered).toBe(false);
     expect(define).not.toHaveBeenCalled();

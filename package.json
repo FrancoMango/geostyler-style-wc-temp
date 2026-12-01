@@ -1,7 +1,7 @@
 {
   "name": "geostyler-web-components",
-  "version": "0.1.0",
-  "description": "Framework-agnostic Web Component wrapper around the GeoStyler <Style> React component.",
+  "version": "0.1.1",
+  "description": "Framework-agnostic Web Component wrapper around the GeoStyler React components.",
   "license": "BSD-2-Clause",
   "author": "GeoStyler contributors",
   "homepage": "TODO",
@@ -62,7 +62,9 @@
     "@types/react": ">=19.x",
     "@types/react-dom": ">=19.x",
     "@vitejs/plugin-react": "^6.0.5",
+    "jsdom": "^29.1.1",
     "vite": "^8.2.1",
+    "vitest": "^5.1.2",
     "vite-plugin-css-injected-by-js": "^5.0.2",
     "vite-plugin-dts": "^5.0.3",
     "vite-plugin-node-polyfills": "^0.28.0"
